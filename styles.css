@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #2d1b3d 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Snow Container */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    color: #fff;
+    font-size: 1em;
+    font-family: Arial;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Letter Wrapper */
+.letter-wrapper {
+    position: relative;
+    z-index: 10;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* Letter Envelope */
+.letter {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.letter:hover {
+    transform: scale(1.05);
+}
+
+.letter__envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.letter__envelope-front {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #c41e3a 0%, #8b1538 100%);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.letter__envelope-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(135deg, transparent 45%, rgba(255, 255, 255, 0.1) 50%, transparent 55%),
+        linear-gradient(45deg, transparent 45%, rgba(255, 255, 255, 0.1) 50%, transparent 55%);
+    border-radius: 8px;
+}
+
+.letter__envelope-seal {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #ffd700 0%, #ff8c00 100%);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 15px;
+}
+
+.letter__envelope-seal::after {
+    content: '✉';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #8b1538;
+}
+
+.letter__envelope-label {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    position: relative;
+    text-align: center;
+}
+
+.letter__envelope-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #8b1538 0%, #5a0f25 100%);
+    border-radius: 8px;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+}
+
+/* Letter Content */
+.letter-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: linear-gradient(135deg, #fffef0 0%, #fff8dc 100%);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.5s ease;
+    overflow-y: auto;
+    border: 3px solid #c41e3a;
+}
+
+.letter-content--open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.letter-content__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #c41e3a;
+    color: #fff;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1;
+    padding: 0;
+}
+
+.letter-content__close:hover {
+    background: #8b1538;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.letter-content__text {
+    color: #2c1810;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.letter-content__greeting {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #c41e3a;
+    text-align: center;
+}
+
+.letter-content__text p {
+    margin-bottom: 15px;
+    text-indent: 20px;
+}
+
+.letter-content__wishes {
+    list-style: none;
+    margin: 20px 0;
+    padding-left: 0;
+}
+
+.letter-content__wish {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(196, 30, 58, 0.05);
+    border-left: 4px solid #c41e3a;
+    border-radius: 4px;
+    text-indent: 0;
+}
+
+.letter-content__closing {
+    margin-top: 25px;
+    font-weight: bold;
+    text-align: center;
+    color: #c41e3a;
+}
+
+.letter-content__signature {
+    margin-top: 20px;
+    text-align: right;
+    font-style: italic;
+    color: #5a0f25;
+    font-weight: bold;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay--visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .letter {
+        width: 250px;
+        height: 170px;
+    }
+
+    .letter__envelope-seal {
+        width: 50px;
+        height: 50px;
+    }
+
+    .letter__envelope-seal::after {
+        font-size: 20px;
+    }
+
+    .letter__envelope-label {
+        font-size: 16px;
+    }
+
+    .letter-content {
+        width: 95%;
+        padding: 30px 20px;
+        max-height: 85vh;
+    }
+
+    .letter-content__text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .letter-content__greeting {
+        font-size: 18px;
+    }
+
+    .letter-content__close {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        width: 200px;
+        height: 140px;
+    }
+
+    .letter__envelope-seal {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 10px;
+    }
+
+    .letter__envelope-seal::after {
+        font-size: 16px;
+    }
+
+    .letter__envelope-label {
+        font-size: 14px;
+    }
+
+    .letter-content {
+        padding: 25px 15px;
+    }
+
+    .letter-content__text {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .letter-content__greeting {
+        font-size: 16px;
+    }
+
+    .letter-content__wish {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
